@@ -15,7 +15,6 @@ enum CheckoutState: Equatable {
     case error(String)
 }
 
-@MainActor
 final class CartViewModel: ObservableObject {
     @Published private(set) var checkoutState: CheckoutState = .idle
 
@@ -25,6 +24,7 @@ final class CartViewModel: ObservableObject {
         self.placeOrderUseCase = placeOrderUseCase
     }
 
+    @MainActor
     func placeOrder(items: [CartItem]) async {
         checkoutState = .processing
 
@@ -36,6 +36,7 @@ final class CartViewModel: ObservableObject {
         }
     }
 
+    @MainActor
     func resetCheckoutState() {
         checkoutState = .idle
     }

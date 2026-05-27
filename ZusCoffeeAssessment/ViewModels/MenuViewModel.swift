@@ -15,7 +15,6 @@ enum LoadingState: Equatable {
     case error(String)
 }
 
-@MainActor
 final class MenuViewModel: ObservableObject {
     @Published private(set) var categories: [MenuCategory] = []
     @Published private(set) var loadingState: LoadingState = .idle
@@ -26,6 +25,7 @@ final class MenuViewModel: ObservableObject {
         self.fetchMenuUseCase = fetchMenuUseCase
     }
 
+    @MainActor
     func loadMenu() async {
         loadingState = .loading
 
