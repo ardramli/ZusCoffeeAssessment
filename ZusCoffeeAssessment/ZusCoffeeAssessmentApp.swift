@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct ZusCoffeeAssessmentApp: App {
+    @StateObject private var cartStore = CartStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MenuView()
+                .environmentObject(cartStore)
         }
     }
 }
