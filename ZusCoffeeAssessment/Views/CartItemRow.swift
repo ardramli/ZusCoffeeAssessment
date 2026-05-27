@@ -39,6 +39,7 @@ struct CartItemRow: View {
                 Button(action: onDecrement) {
                     Image(systemName: "minus.circle")
                 }
+                .buttonStyle(.borderless)
                 Text("\(item.quantity)")
                     .font(.body)
                     .fontWeight(.medium)
@@ -46,6 +47,7 @@ struct CartItemRow: View {
                 Button(action: onIncrement) {
                     Image(systemName: "plus.circle")
                 }
+                .buttonStyle(.borderless)
             }
             .font(.title3)
         }

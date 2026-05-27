@@ -54,11 +54,13 @@ struct MenuItemRow: View {
                         Image(systemName: "plus.circle.fill")
                             .font(.title2)
                     }
+                    .buttonStyle(.borderless)
                 } else {
                     HStack(spacing: 12) {
                         Button(action: onDecrement) {
                             Image(systemName: "minus.circle")
                         }
+                        .buttonStyle(.borderless)
                         Text("\(quantity)")
                             .font(.body)
                             .fontWeight(.medium)
@@ -66,6 +68,7 @@ struct MenuItemRow: View {
                         Button(action: onIncrement) {
                             Image(systemName: "plus.circle")
                         }
+                        .buttonStyle(.borderless)
                     }
                     .font(.title3)
                 }
