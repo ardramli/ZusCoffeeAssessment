@@ -18,14 +18,15 @@ struct FetchMenuUseCase {
         let dtos = try await service.fetchProducts()
 
         let items = dtos.map { dto in
-            MenuItem(
+            let isAvailable = dto.availabilityStatus == "In Stock"
+            return MenuItem(
                 id: dto.id,
                 title: dto.title,
                 description: dto.description,
                 price: Decimal(dto.price),
                 category: dto.category,
                 thumbnailURL: URL(string: dto.thumbnail),
-                stock: dto.stock
+                stock: isAvailable ? dto.stock : 0
             )
         }
 
